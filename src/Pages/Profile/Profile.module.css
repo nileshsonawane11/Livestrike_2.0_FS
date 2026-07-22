@@ -1,0 +1,1134 @@
+/* ========================
+   PROFILE PAGE STYLES
+   Complete Redesign - Modern Card UI (Red Theme)
+   Fully Responsive: Mobile + Web
+   ======================== */
+
+.pageWrapper {
+  min-height: 100vh;
+  background-color: #f4f6fa;
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding-bottom: 80px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================
+   BANNER SECTION
+   ======================== */
+.bannerSection {
+  background: linear-gradient(160deg, #7f1d1d 0%, #b91c1c 40%, #c91f37 70%, #dc2626 100%);
+  position: relative;
+  padding: 32px 48px 80px;
+  overflow: hidden;
+}
+
+.bannerSection::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+  top: -120px;
+  right: -80px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.bannerSection::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(170, 15, 36, 0.6) 0%, transparent 70%);
+  bottom: -100px;
+  left: -60px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* ========================
+   BANNER CONTROLS
+   ======================== */
+.bannerControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 32px;
+}
+
+.iconBtn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.85);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.iconBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.iconBtn:active {
+  transform: translateY(0);
+}
+
+.saveIconBtn {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.saveIconBtn:hover {
+  background: rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+}
+
+/* ========================
+   BANNER PROFILE INFO
+   ======================== */
+.bannerProfileInfo {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.avatarLarge {
+  width: 108px;
+  height: 108px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fecaca 0%, #fca5a5 50%, #f87171 100%);
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  font-weight: 700;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-indent: 0;
+  background-image: none;
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+
+.userName {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 14px;
+  letter-spacing: -0.75px;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  word-break: break-word;
+}
+
+.badgesRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badgeSolid {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badgeOutline {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 5px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ========================
+   CONTENT CONTAINER
+   ======================== */
+.contentContainer {
+  max-width: 960px;
+  margin: 30px auto 0;
+  padding: 0 32px;
+  position: relative;
+  z-index: 3;
+}
+
+/* ========================
+   ALERT BANNERS
+   ======================== */
+.alertBanner {
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 16px 20px;
+  border-radius: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.08);
+  line-height: 1.5;
+}
+
+.alertError {
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #DC2626;
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(220, 38, 38, 0.08);
+  line-height: 1.5;
+}
+
+.alertSuccess {
+  background: #ffffff;
+  border: 1px solid #a7f3d0;
+  color: #059669;
+  padding: 14px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(5, 150, 105, 0.08);
+  line-height: 1.5;
+}
+
+/* ========================
+   FORM CARD
+   ======================== */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+  background: #ffffff;
+  padding: 36px;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 8px 32px rgba(0, 0, 0, 0.04);
+  margin-bottom: 24px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.inputGroupFull {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.inputLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #8892a4;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-left: 2px;
+}
+
+.inputField,
+.selectField {
+  width: 100%;
+  padding: 14px 18px;
+  background: #f7f8fb;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  color: #1a1d29;
+  font-weight: 500;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.selectField {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238892a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.inputField:disabled,
+.selectField:disabled {
+  background: #f0f2f5;
+  color: #9ca3b4;
+  cursor: not-allowed;
+}
+
+.inputField:not(:disabled):hover,
+.selectField:not(:disabled):hover {
+  background: #f0f2f8;
+}
+
+.inputField:not(:disabled):focus,
+.selectField:not(:disabled):focus {
+  border-color: #dc2626;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+/* ========================
+   SAVE ACTIONS
+   ======================== */
+.saveActionRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.saveBtn {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.3);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.saveBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(220, 38, 38, 0.4);
+}
+
+.saveBtn:active {
+  transform: translateY(0);
+}
+
+.cancelBtn {
+  background: #ffffff;
+  color: #64748b;
+  border: 2px solid #e5e7ef;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.cancelBtn:hover {
+  background: #f8f9fc;
+  border-color: #d1d5e0;
+  color: #475569;
+}
+
+.cancelBtn:active {
+  transform: scale(0.98);
+}
+
+/* ========================
+   SETTINGS LIST
+   ======================== */
+.settingsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    0 8px 32px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  margin-bottom: 48px;
+}
+
+.settingsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f0f2f5;
+  padding: 20px 28px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  box-sizing: border-box;
+  gap: 12px;
+}
+
+.settingsRow:last-child {
+  border-bottom: none;
+}
+
+.settingsRow:hover {
+  background: #fef2f2;
+}
+
+.settingsRow:active {
+  background: #fee2e2;
+}
+
+.settingsText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1d29;
+  letter-spacing: -0.01em;
+  flex: 1;
+  min-width: 0;
+}
+
+.settingsIcon {
+  color: #ef4444;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.settingsRow:hover .settingsIcon {
+  color: #dc2626;
+  transform: translateX(2px);
+}
+
+/* ========================
+   DELETE ACCOUNT
+   ======================== */
+.deleteAccountWrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+}
+
+.deleteAccountBtn {
+  background: transparent;
+  border: 2px solid #fee2e2;
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.deleteAccountBtn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.1);
+}
+
+.deleteAccountBtn:active {
+  transform: translateY(0);
+}
+
+/* ========================
+   DARK MODE
+   ======================== */
+:global(.dark) .pageWrapper {
+  background-color: #0c0c14;
+}
+
+:global(.dark) .bannerSection {
+  background: linear-gradient(160deg, #1a0505 0%, #450a0a 40%, #7f1d1d 70%, #991b1b 100%);
+}
+
+:global(.dark) .bannerSection::before {
+  background: radial-gradient(circle, rgba(255, 100, 100, 0.1) 0%, transparent 70%);
+}
+
+:global(.dark) .bannerSection::after {
+  background: radial-gradient(circle, rgba(127, 29, 29, 0.4) 0%, transparent 70%);
+}
+
+:global(.dark) .avatarLarge {
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 50%, #b91c1c 100%);
+  color: #fca5a5;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+:global(.dark) .contentContainer {
+  background-color: transparent;
+}
+
+:global(.dark) .formGrid {
+  background: #161622;
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+:global(.dark) .alertBanner {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+:global(.dark) .alertError {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.15);
+  color: #f87171;
+}
+
+:global(.dark) .alertSuccess {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.15);
+  color: #34d399;
+}
+
+:global(.dark) .inputField,
+:global(.dark) .selectField {
+  background: #1e1e30;
+  border-color: transparent;
+  color: #e8eaf0;
+}
+
+:global(.dark) .inputField:disabled,
+:global(.dark) .selectField:disabled {
+  background: #121220;
+  color: #5a5f73;
+}
+
+:global(.dark) .inputField:not(:disabled):hover,
+:global(.dark) .selectField:not(:disabled):hover {
+  background: #242440;
+}
+
+:global(.dark) .inputField:not(:disabled):focus,
+:global(.dark) .selectField:not(:disabled):focus {
+  border-color: #ef4444;
+  background: #1a1a2e;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12);
+}
+
+:global(.dark) .inputLabel {
+  color: #6b7089;
+}
+
+:global(.dark) .settingsList {
+  background: #161622;
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+:global(.dark) .settingsRow {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+:global(.dark) .settingsRow:hover {
+  background: rgba(239, 68, 68, 0.06);
+}
+
+:global(.dark) .settingsRow:active {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+:global(.dark) .settingsText {
+  color: #e8eaf0;
+}
+
+:global(.dark) .settingsIcon {
+  color: #f87171;
+}
+
+:global(.dark) .settingsRow:hover .settingsIcon {
+  color: #ef4444;
+}
+
+:global(.dark) .cancelBtn {
+  background: #1e1e30;
+  border-color: #2d2d44;
+  color: #9ca3b8;
+}
+
+:global(.dark) .cancelBtn:hover {
+  background: #242440;
+  border-color: #3a3a58;
+  color: #c8cce0;
+}
+
+:global(.dark) .saveBtn {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.25);
+}
+
+:global(.dark) .saveBtn:hover {
+  box-shadow: 0 6px 24px rgba(239, 68, 68, 0.35);
+}
+
+:global(.dark) .deleteAccountBtn {
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+:global(.dark) .deleteAccountBtn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ========================
+   SCROLLBAR
+   ======================== */
+.pageWrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pageWrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pageWrapper::-webkit-scrollbar-thumb {
+  background: #d1d5e0;
+  border-radius: 3px;
+}
+
+:global(.dark) .pageWrapper::-webkit-scrollbar-thumb {
+  background: #2d2d44;
+}
+
+/* ========================
+   RESPONSIVE — LARGE DESKTOP
+   1280px+
+   ======================== */
+@media (min-width: 1280px) {
+  .contentContainer {
+    max-width: 1100px;
+    padding: 0 48px;
+  }
+
+  .bannerSection {
+    padding: 40px 64px 90px;
+  }
+
+  .formGrid {
+    padding: 44px;
+    gap: 24px 36px;
+  }
+
+  .avatarLarge {
+    width: 120px;
+    height: 120px;
+    font-size: 44px;
+    border-radius: 28px;
+  }
+
+  .userName {
+    font-size: 36px;
+  }
+}
+
+/* ========================
+   RESPONSIVE — DESKTOP
+   1024px – 1279px
+   ======================== */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .contentContainer {
+    max-width: 960px;
+    padding: 0 40px;
+  }
+
+  .bannerSection {
+    padding: 32px 48px 80px;
+  }
+
+  .formGrid {
+    padding: 36px;
+    gap: 20px 28px;
+  }
+}
+
+/* ========================
+   RESPONSIVE — TABLET LANDSCAPE
+   768px – 1023px
+   ======================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bannerSection {
+    padding: 28px 32px 72px;
+  }
+
+  .bannerProfileInfo {
+    gap: 22px;
+  }
+
+  .avatarLarge {
+    width: 96px;
+    height: 96px;
+    font-size: 34px;
+    border-radius: 22px;
+  }
+
+  .userName {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .contentContainer {
+    max-width: 100%;
+    padding: 0 28px;
+    margin-top: 24px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr 1fr;
+    padding: 28px 24px;
+    gap: 18px 22px;
+    border-radius: 16px;
+  }
+
+  .settingsList {
+    border-radius: 16px;
+  }
+
+  .settingsRow {
+    padding: 18px 24px;
+  }
+
+  .saveActionRow {
+    gap: 10px;
+  }
+
+  .saveBtn {
+    padding: 13px 28px;
+  }
+
+  .cancelBtn {
+    padding: 13px 24px;
+  }
+}
+
+/* ========================
+   RESPONSIVE — TABLET PORTRAIT
+   600px – 767px
+   ======================== */
+@media (min-width: 600px) and (max-width: 767px) {
+  .bannerSection {
+    padding: 24px 24px 64px;
+  }
+
+  .bannerProfileInfo {
+    gap: 18px;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .avatarLarge {
+    width: 84px;
+    height: 84px;
+    font-size: 30px;
+    border-radius: 18px;
+  }
+
+  .userName {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .contentContainer {
+    padding: 0 20px;
+    margin-top: 20px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr 1fr;
+    padding: 24px 20px;
+    gap: 16px 18px;
+    border-radius: 16px;
+  }
+
+  .settingsList {
+    border-radius: 16px;
+  }
+
+  .settingsRow {
+    padding: 16px 20px;
+  }
+
+  .saveActionRow {
+    flex-direction: row;
+  }
+
+  .saveBtn,
+  .cancelBtn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    padding: 13px 16px;
+  }
+}
+
+/* ========================
+   RESPONSIVE — MOBILE LARGE
+   480px – 599px
+   ======================== */
+@media (min-width: 480px) and (max-width: 599px) {
+  .bannerSection {
+    padding: 20px 20px 56px;
+  }
+
+  .bannerProfileInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .avatarLarge {
+    width: 80px;
+    height: 80px;
+    font-size: 28px;
+    border-radius: 18px;
+  }
+
+  .userName {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .bannerControls {
+    margin-bottom: 24px;
+  }
+
+  .iconBtn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .contentContainer {
+    padding: 0 16px;
+    margin-top: 16px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+    padding: 22px 18px;
+    gap: 16px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+  }
+
+  .inputGroupFull {
+    grid-column: 1 / -1;
+  }
+
+  .inputField,
+  .selectField {
+    padding: 13px 16px;
+    font-size: 14px;
+  }
+
+  .settingsList {
+    border-radius: 14px;
+    margin-bottom: 36px;
+  }
+
+  .settingsRow {
+    padding: 15px 18px;
+  }
+
+  .settingsText {
+    font-size: 13px;
+  }
+
+  .saveActionRow {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .saveBtn,
+  .cancelBtn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+
+  .badgesRow {
+    gap: 8px;
+  }
+
+  .badgeSolid,
+  .badgeOutline {
+    padding: 4px 10px;
+    font-size: 10px;
+    border-radius: 6px;
+  }
+
+  .deleteAccountBtn {
+    font-size: 12px;
+    padding: 11px 20px;
+  }
+}
+
+/* ========================
+   RESPONSIVE — MOBILE SMALL
+   320px – 479px
+   ======================== */
+@media (max-width: 479px) {
+  .bannerSection {
+    padding: 16px 16px 48px;
+  }
+
+  .bannerControls {
+    margin-bottom: 20px;
+  }
+
+  .iconBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .bannerProfileInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .avatarLarge {
+    width: 72px;
+    height: 72px;
+    font-size: 26px;
+    border-radius: 16px;
+    border-width: 2px;
+  }
+
+  .userName {
+    font-size: 20px;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .badgesRow {
+    gap: 6px;
+  }
+
+  .badgeSolid,
+  .badgeOutline {
+    padding: 3px 9px;
+    font-size: 9px;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+  }
+
+  .contentContainer {
+    padding: 0 12px;
+    margin-top: 14px;
+  }
+
+  .alertBanner,
+  .alertError,
+  .alertSuccess {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+    padding: 18px 14px;
+    gap: 14px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+
+  .inputGroupFull {
+    grid-column: 1 / -1;
+  }
+
+  .inputLabel {
+    font-size: 11px;
+  }
+
+  .inputField,
+  .selectField {
+    padding: 12px 14px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .selectField {
+    padding-right: 36px;
+    background-position: right 12px center;
+  }
+
+  .saveActionRow {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .saveBtn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 13px 16px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .cancelBtn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 13px;
+    border-radius: 10px;
+    border-width: 1px;
+  }
+
+  .settingsList {
+    border-radius: 14px;
+    margin-bottom: 32px;
+  }
+
+  .settingsRow {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .settingsText {
+    font-size: 13px;
+  }
+
+  .deleteAccountWrapper {
+    padding-top: 8px;
+  }
+
+  .deleteAccountBtn {
+    font-size: 12px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    width: 100%;
+    border-width: 1px;
+  }
+}
+
+/* ========================
+   TOUCH DEVICE OPTIMIZATIONS
+   ======================== */
+@media (hover: none) and (pointer: coarse) {
+
+  .iconBtn:hover,
+  .saveBtn:hover,
+  .cancelBtn:hover,
+  .settingsRow:hover,
+  .deleteAccountBtn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .iconBtn,
+  .saveBtn,
+  .cancelBtn,
+  .settingsRow,
+  .deleteAccountBtn {
+    min-height: 44px;
+  }
+
+  .inputField,
+  .selectField {
+    font-size: 16px;
+    /* Prevents iOS zoom on input focus */
+    min-height: 44px;
+  }
+}
+
+/* ========================
+   FOCUS VISIBLE — ACCESSIBILITY
+   ======================== */
+.iconBtn:focus-visible,
+.saveBtn:focus-visible,
+.cancelBtn:focus-visible,
+.settingsRow:focus-visible,
+.deleteAccountBtn:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+.inputField:focus-visible,
+.selectField:focus-visible {
+  outline: none;
+}
+
+/* ========================
+   REDUCED MOTION
+   ======================== */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

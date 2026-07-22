@@ -1,0 +1,1037 @@
+/* ============================================================
+   Register.module.css — Split-Panel with Mobile Card View
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* ========================
+   ROOT PAGE SHELL
+   ======================== */
+.authPage {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  overflow: hidden;
+  background: #0a0a0f;
+}
+
+/* ========================
+   LEFT PANEL — BRANDING
+   ======================== */
+.leftPanel {
+  position: relative;
+  flex: 0 0 44%;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0d0d1a 0%, #12101e 40%, #0f0f1c 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 48px 52px;
+  overflow: hidden;
+}
+
+.leftPanel::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 45, 85, 0.18) 0%, transparent 65%);
+  top: -100px;
+  left: -100px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.leftPanel::after {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, transparent 65%);
+  bottom: 0;
+  right: -80px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dotGrid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========================
+   LEFT PANEL CONTENT
+   ======================== */
+.leftContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.brandLogo {
+  height: 34px;
+  width: auto;
+  border-radius: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(255, 45, 85, 0.5));
+}
+
+.brandName {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+.leftHeroSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 0;
+}
+
+.leftBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 45, 85, 0.15);
+  border: 1px solid rgba(255, 45, 85, 0.3);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FF2D55;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  width: fit-content;
+  animation: fadeSlideUp 0.7s ease-out both;
+}
+
+.leftBadgeDot {
+  width: 7px;
+  height: 7px;
+  background: #FF2D55;
+  border-radius: 50%;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.leftHeadline {
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  color: #ffffff;
+  animation: fadeSlideUp 0.7s 0.1s ease-out both;
+}
+
+.leftHeadlineAccent {
+  background: linear-gradient(90deg, #FF2D55, #FF6B6B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.leftSubtext {
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.48);
+  line-height: 1.65;
+  max-width: 320px;
+  animation: fadeSlideUp 0.7s 0.2s ease-out both;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeSlideUp 0.7s 0.3s ease-out both;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.featureIcon {
+  width: 34px;
+  height: 34px;
+  background: rgba(255, 45, 85, 0.1);
+  border: 1px solid rgba(255, 45, 85, 0.2);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FF2D55;
+}
+
+.featureText {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+}
+
+.leftStats {
+  display: flex;
+  gap: 28px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding-top: 28px;
+  margin-top: 20px;
+  animation: fadeSlideUp 0.7s 0.4s ease-out both;
+}
+
+.leftStat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leftStatNum {
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.leftStatLabel {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ========================
+   RIGHT PANEL — FORM
+   ======================== */
+.rightPanel {
+  flex: 1;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48px 48px;
+  overflow-y: auto;
+}
+
+.rightInner {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileLogo {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  cursor: pointer;
+}
+
+.mobileLogoImg {
+  height: 28px;
+  width: auto;
+  border-radius: 100%;
+}
+
+.mobileLogoName {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #111827;
+}
+
+.formHeader {
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.6s ease-out both;
+}
+
+.formTagline {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FF2D55;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+}
+
+.formTitle {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  color: #0f0f1c;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+
+.formSubtitle {
+  font-size: 13.5px;
+  color: #6B7280;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ========================
+   FORM ELEMENTS
+   ======================== */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeSlideUp 0.6s 0.1s ease-out both;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 14px;
+  color: #9CA3AF;
+  pointer-events: none;
+  transition: color 0.2s ease;
+  z-index: 1;
+}
+
+.inputField {
+  width: 100%;
+  padding: 12px 14px 12px 42px;
+  background: #F4F5F7;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #111827;
+  font-family: inherit;
+  transition: all 0.18s ease;
+  outline: none;
+}
+
+.inputField::placeholder {
+  color: #9CA3AF;
+  font-weight: 400;
+}
+
+.inputField:hover {
+  background: #EDEEF1;
+}
+
+.inputField:focus {
+  border-color: #FF2D55;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.1);
+}
+
+.inputWrapper:focus-within .inputIcon {
+  color: #FF2D55;
+}
+
+.selectField {
+  width: 100%;
+  padding: 12px 42px 12px 42px;
+  background: #F4F5F7;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #111827;
+  font-family: inherit;
+  transition: all 0.18s ease;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.selectField:focus {
+  border-color: #FF2D55;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.1);
+}
+
+.selectArrow {
+  position: absolute;
+  right: 14px;
+  color: #9CA3AF;
+  pointer-events: none;
+}
+
+.otpSendBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 45, 85, 0.07);
+  border: 1.5px solid rgba(255, 45, 85, 0.2);
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #FF2D55;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.otpSendBtn:hover:not(:disabled) {
+  background: rgba(255, 45, 85, 0.12);
+  border-color: rgba(255, 45, 85, 0.35);
+}
+
+.otpSendBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.otpSendBtn.otpSent {
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(16, 185, 129, 0.25);
+  color: #059669;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkboxInput {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkboxCustom {
+  height: 17px;
+  width: 17px;
+  background-color: #F4F5F7;
+  border: 1.5px solid #D1D5DB;
+  border-radius: 5px;
+  transition: all 0.18s ease;
+  display: inline-block;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.checkboxLabel:hover .checkboxInput ~ .checkboxCustom {
+  border-color: #FF2D55;
+}
+
+.checkboxInput:checked ~ .checkboxCustom {
+  background-color: #FF2D55;
+  border-color: #FF2D55;
+}
+
+.checkboxCustom::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.checkboxInput:checked ~ .checkboxCustom::after {
+  display: block;
+}
+
+.checkboxText {
+  font-size: 13px;
+  font-weight: 500;
+  color: #4B5563;
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: color 0.15s ease;
+}
+
+.eyeBtn:hover {
+  color: #374151;
+}
+
+/* ========================
+   PASSWORD STRENGTH
+   ======================== */
+.strengthBarContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.strengthBarBg {
+  height: 3px;
+  background: #E5E7EB;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.strengthBarFill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strengthWeak   { background-color: #EF4444; }
+.strengthMedium { background-color: #F59E0B; }
+.strengthStrong { background-color: #10B981; }
+
+.strengthText {
+  font-size: 11px;
+  color: #9CA3AF;
+  text-align: right;
+  font-weight: 500;
+}
+
+.strengthText strong { color: #374151; }
+
+/* ========================
+   PRIMARY SUBMIT BUTTON
+   ======================== */
+.submitBtn {
+  background: #0f0f1c;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.submitBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FF2D55 0%, #e8264c 100%);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.submitBtn:hover:not(:disabled)::before { opacity: 1; }
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 45, 85, 0.35);
+}
+
+.submitBtn:active:not(:disabled) { transform: translateY(0); }
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submitBtnText {
+  position: relative;
+  z-index: 1;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: spin 0.7s linear infinite;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================
+   DIVIDER
+   ======================== */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.divider span {
+  padding: 0px 12px;
+  color: #9CA3AF;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ========================
+   GOOGLE BUTTON
+   ======================== */
+.socialBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1.5px solid #E5E7EB;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.18s ease;
+  font-family: inherit;
+}
+
+.socialBtn:hover {
+  background: #F9FAFB;
+  border-color: #D1D5DB;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.socialIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ========================
+   FOOTER
+   ======================== */
+.cardFooter {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13.5px;
+  color: #6B7280;
+  font-weight: 400;
+}
+
+.linkText {
+  background: none;
+  border: none;
+  color: #FF2D55;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+  font-family: inherit;
+  transition: opacity 0.15s ease;
+}
+
+.linkText:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+.termsLink {
+  background: none;
+  border: none;
+  color: #FF2D55;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+/* ========================
+   ALERTS
+   ======================== */
+.alertError {
+  background: #FEF2F2;
+  color: #DC2626;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  border: 1px solid #FEE2E2;
+  animation: shake 0.4s ease;
+}
+
+.alertSuccess {
+  background: #ECFDF5;
+  color: #059669;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  border: 1px solid #D1FAE5;
+}
+
+/* ========================
+   KEYFRAMES
+   ======================== */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-5px); }
+  75%       { transform: translateX(5px); }
+}
+
+/* ========================
+   MOBILE BRAND HEADER
+   ======================== */
+.mobileBrandHeader {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  padding-bottom: 20px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #F3F4F6;
+  cursor: pointer;
+}
+
+.mobileBrandRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobileBrandLogo {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mobileBrandName {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #0f0f1c;
+  background: linear-gradient(135deg, #0f0f1c 0%, #FF2D55 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.mobileBrandTagline {
+  font-size: 13px;
+  color: #6B7280;
+  font-weight: 400;
+  line-height: 1.5;
+  background: rgba(255, 45, 85, 0.06);
+  padding: 4px 16px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 45, 85, 0.08);
+  display: inline-block;
+}
+
+/* ========================
+   RESPONSIVE — MOBILE CHANGES ONLY
+   ======================== */
+@media (max-width: 900px) {
+  /* Hide left panel completely on mobile */
+  .leftPanel {
+    display: none;
+  }
+
+  /* Right panel with white background and centered card */
+  .rightPanel {
+    flex: 1;
+    min-height: 100vh;
+    padding: 24px 16px;
+    justify-content: center;
+    background: #ffffff;
+    align-items: center;
+  }
+
+  .rightInner {
+    max-width: 100%;
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 32px 24px 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    animation: fadeSlideUp 0.6s ease-out both;
+  }
+
+  /* Show mobile brand header */
+  .mobileBrandHeader {
+    display: flex;
+  }
+
+  /* HIDE the tagline on mobile */
+  .mobileBrandTagline {
+    display: none;
+  }
+
+  /* Hide old mobile logo element */
+  .mobileLogo {
+    display: none;
+  }
+
+  /* Simplify form header - HIDE "New Member" tagline on mobile */
+  .formHeader {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  .formTagline {
+    display: none; /* HIDE "New Member" */
+  }
+  
+  .formTitle {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  
+  .formSubtitle {
+    font-size: 13px;
+  }
+
+  /* Remove stats section on mobile */
+  .leftStats {
+    display: none;
+  }
+
+  /* Remove feature list on mobile */
+  .featureList {
+    display: none;
+  }
+
+  /* Remove left badge on mobile */
+  .leftBadge {
+    display: none;
+  }
+
+  /* Remove left subtext on mobile */
+  .leftSubtext {
+    display: none;
+  }
+
+  /* Remove left headline on mobile */
+  .leftHeadline {
+    display: none;
+  }
+
+  /* Keep only essential form fields - 1 column layout */
+  .formGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  /* Reduce padding in form */
+  .inputField,
+  .selectField {
+    padding: 11px 14px 11px 40px;
+    font-size: 13px;
+  }
+
+  /* Keep Google button */
+  .socialBtn {
+    padding: 11px;
+    font-size: 13px;
+  }
+
+  /* Keep divider */
+  .divider {
+    margin: 2px 0;
+  }
+
+  /* Keep password strength */
+  .strengthBarContainer {
+    margin-top: -4px;
+  }
+
+  /* Keep submit button */
+  .submitBtn {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  /* Keep footer with sign in link */
+  .cardFooter {
+    margin-top: 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 560px) {
+  .rightPanel {
+    padding: 16px 12px;
+    padding-top: 20px;
+  }
+
+  .rightInner {
+    padding: 24px 16px 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  }
+
+  .mobileBrandLogo {
+    height: 32px;
+    width: 32px;
+  }
+
+  .mobileBrandName {
+    font-size: 18px;
+  }
+
+  .formTitle {
+    font-size: 20px;
+  }
+  
+  .formSubtitle {
+    font-size: 12px;
+  }
+
+  .inputField,
+  .selectField {
+    padding: 10px 12px 10px 36px;
+    font-size: 12.5px;
+    border-radius: 10px;
+  }
+
+  .inputIcon {
+    left: 11px;
+    width: 14px;
+    height: 14px;
+  }
+
+  .submitBtn {
+    padding: 11px;
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .rightPanel {
+    padding: 12px 8px;
+    padding-top: 16px;
+  }
+
+  .rightInner {
+    padding: 20px 14px 16px;
+    border-radius: 14px;
+  }
+
+  .mobileBrandRow {
+    gap: 8px;
+  }
+
+  .mobileBrandLogo {
+    height: 28px;
+    width: 28px;
+  }
+
+  .mobileBrandName {
+    font-size: 16px;
+  }
+
+  .formTitle {
+    font-size: 18px;
+  }
+
+  .inputField,
+  .selectField {
+    padding: 9px 10px 9px 34px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .inputIcon {
+    left: 10px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .submitBtn {
+    padding: 10px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .cardFooter {
+    font-size: 12px;
+    margin-top: 14px;
+  }
+}
